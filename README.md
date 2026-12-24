@@ -1,5 +1,7 @@
 # Personal website
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-Paul%20Piwowarski-ff8f3c?style=for-the-badge&logo=vercel)](https://paul-piwowarski.vercel.app/)
+
 Built with React, Vite and Tailwind CSS.
 
 - `npm install`, then `npm run dev` to run it locally
