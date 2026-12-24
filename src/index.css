@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-wire: var(--wire);
+  --color-hot: var(--hot);
+  --color-hotink: var(--hotink);
+}
+
+/* Change the site's colors here. */
+:root {
+  color-scheme: dark;
+  --page: #0b2341;
+  --panel: #112e52;
+  --ink: #edf4fc;
+  --soft: #a5bcd6;
+  --line: #2c5f82;
+  --wire: #5ee0e0;
+  --hot: #ff8f3c;
+  --hotfill: #ff8f3c;
+  --hotink: #0b2341;
+  --grid: rgb(94 190 224 / 0.09);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f3f6f8;
+  --panel: #ffffff;
+  --ink: #0e2747;
+  --soft: #46617f;
+  --line: #a3bdd0;
+  --wire: #11697e;
+  --hot: #b34a00;
+  --grid: rgb(17 85 126 / 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+body {
+  background-color: var(--page);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+:focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* A bordered panel with bright corner marks. */
+  .plate {
+    position: relative;
+    border: 1px solid var(--line);
+    background-color: var(--panel);
+  }
+  .corners::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --c: linear-gradient(var(--wire) 0 0);
+    background:
+      var(--c) 0 0 / 10px 1px, var(--c) 0 0 / 1px 10px,
+      var(--c) 100% 0 / 10px 1px, var(--c) 100% 0 / 1px 10px,
+      var(--c) 0 100% / 10px 1px, var(--c) 0 100% / 1px 10px,
+      var(--c) 100% 100% / 10px 1px, var(--c) 100% 100% / 1px 10px;
+    background-repeat: no-repeat;
+  }
+  /* The title that sits on a panel's top edge. */
+  .tab {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    transform: translateY(-50%);
+    padding-inline: 0.5rem;
+    background: linear-gradient(var(--page) 50%, var(--panel) 50%);
+    color: var(--wire);
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--wire);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--wire) 15%, transparent);
+  }
+  .btn-hot {
+    border-color: var(--hotfill);
+    background: var(--hotfill);
+    color: var(--hotink);
+  }
+  .btn-hot:hover {
+    background: color-mix(in srgb, var(--hotfill) 85%, white);
+  }
+  /* Chip pins above and below each skill. */
+  .chip::before,
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset-inline: 10px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px);
+  }
+  .chip::before {
+    bottom: 100%;
+  }
+  .chip::after {
+    top: 100%;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--line);
+    background: var(--page);
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+  .signal {
+    display: none;
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paul Piwowarski</title>
+    <meta name="description" content="Paul Piwowarski is a computer science student at Liberty University and software engineering intern at RhobotAI, working on backend systems, data pipelines and full-stack web apps." />
+    <meta property="og:title" content="Paul Piwowarski" />
+    <meta property="og:description" content="Computer science student and software engineering intern. Backend systems, data pipelines and full-stack web apps." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set the theme before first paint so the page doesn't flash.
+      try {
+        const paper = localStorage.getItem('theme') === 'light'
+        document.documentElement.dataset.theme = paper ? 'light' : 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
